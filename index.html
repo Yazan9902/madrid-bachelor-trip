@@ -1,0 +1,2068 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0f17" />
+  <meta name="description" content="Madrid Bachelor Trip mobile mini app: Salamanca base, itinerary options, venues, maps, budget, and useful info." />
+
+  <title>Madrid Bachelor Trip App</title>
+
+  <style>
+    :root {
+      --bg: #090d14;
+      --bg-soft: #101827;
+      --card: #141c2b;
+      --card-2: #1f2937;
+      --text: #f8fafc;
+      --muted: #a7b0c0;
+      --muted-2: #778195;
+      --accent: #f5c542;
+      --accent-2: #d4af37;
+      --danger: #fb7185;
+      --success: #34d399;
+      --blue: #60a5fa;
+      --border: rgba(255, 255, 255, 0.1);
+      --border-strong: rgba(255, 255, 255, 0.18);
+      --shadow: 0 22px 70px rgba(0, 0, 0, 0.45);
+      --radius: 24px;
+      --radius-sm: 16px;
+      --max-width: 560px;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 10% -10%, rgba(245, 197, 66, 0.2), transparent 28%),
+        radial-gradient(circle at 95% 5%, rgba(96, 165, 250, 0.14), transparent 30%),
+        linear-gradient(180deg, #0b0f17 0%, #090d14 50%, #05070b 100%);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .app {
+      width: 100%;
+      max-width: var(--max-width);
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: 14px 14px calc(92px + var(--safe-bottom));
+      position: relative;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: 30px;
+      padding: 22px;
+      min-height: 390px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border-strong);
+      background:
+        linear-gradient(180deg, rgba(9, 13, 20, 0.18), rgba(9, 13, 20, 0.94)),
+        var(--hero-image, url("https://images.unsplash.com/photo-1539037116277-4db20889f2d4?auto=format&fit=crop&w=1200&q=80")) center/cover;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(135deg, rgba(245, 197, 66, 0.16), transparent 38%),
+        radial-gradient(circle at 82% 12%, rgba(255, 255, 255, 0.16), transparent 20%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.13em;
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(2.25rem, 10vw, 4.1rem);
+      line-height: 0.92;
+      letter-spacing: -0.065em;
+      max-width: 430px;
+    }
+
+    .hero p {
+      margin: 12px 0 0;
+      color: rgba(248, 250, 252, 0.86);
+      line-height: 1.55;
+      font-size: 1.02rem;
+      max-width: 440px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .chip,
+    .tag,
+    .filter-chip {
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      padding: 8px 11px;
+      color: #f7e8a7;
+      background: rgba(245, 197, 66, 0.11);
+      font-size: 0.78rem;
+      font-weight: 700;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .hero-actions,
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 45px;
+      padding: 11px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      font-weight: 800;
+      font-size: 0.91rem;
+      transition: transform .18s ease, background .18s ease, border-color .18s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn.primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #18130a;
+      border-color: rgba(245, 197, 66, 0.5);
+    }
+
+    .section {
+      display: none;
+      padding-top: 16px;
+      animation: fade .22s ease;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    @keyframes fade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-title {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 10px 4px 14px;
+    }
+
+    .section-title h2 {
+      margin: 0;
+      font-size: 1.38rem;
+      letter-spacing: -0.035em;
+    }
+
+    .section-title p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .stack {
+      display: grid;
+      gap: 12px;
+    }
+
+    .card {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius);
+      padding: 17px;
+      background:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.025)),
+        linear-gradient(145deg, var(--card), var(--card-2));
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.18);
+    }
+
+    .card.clickable {
+      cursor: pointer;
+    }
+
+    .card h2,
+    .card h3 {
+      margin: 0;
+      letter-spacing: -0.03em;
+    }
+
+    .card h2 {
+      font-size: 1.28rem;
+    }
+
+    .card h3 {
+      font-size: 1.08rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      line-height: 1.52;
+      margin: 8px 0 0;
+      font-size: 0.95rem;
+    }
+
+    .day-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .date-pill {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 10px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .mini-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .mini-stat {
+      border-radius: 18px;
+      padding: 13px;
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid var(--border);
+    }
+
+    .mini-stat strong {
+      display: block;
+      font-size: 1.35rem;
+      letter-spacing: -0.04em;
+    }
+
+    .mini-stat span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.78rem;
+      margin-top: 3px;
+    }
+
+    .tabs {
+      position: sticky;
+      bottom: 12px;
+      z-index: 50;
+      margin: 16px auto 0;
+      padding: 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: rgba(9, 13, 20, 0.84);
+      backdrop-filter: blur(18px);
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 5px;
+      box-shadow: 0 16px 50px rgba(0, 0, 0, 0.48);
+    }
+
+    .tab {
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--muted);
+      min-height: 43px;
+      padding: 7px 5px;
+      display: grid;
+      place-items: center;
+      gap: 2px;
+      font-size: 0.69rem;
+      font-weight: 850;
+    }
+
+    .tab span {
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    .tab.active {
+      color: #16120a;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    }
+
+    .timeline {
+      display: grid;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 64px 1fr;
+      gap: 12px;
+    }
+
+    .time {
+      color: var(--accent);
+      font-weight: 900;
+      font-size: 0.86rem;
+      padding-top: 4px;
+    }
+
+    .timeline-content {
+      position: relative;
+      padding: 0 0 12px 14px;
+      border-left: 1px solid rgba(245, 197, 66, 0.25);
+    }
+
+    .timeline-content::before {
+      content: "";
+      position: absolute;
+      left: -5px;
+      top: 7px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 5px rgba(245, 197, 66, 0.12);
+    }
+
+    .timeline-content h3 {
+      margin: 0;
+      font-size: 1rem;
+    }
+
+    .timeline-content p {
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .timeline-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 9px;
+    }
+
+    .small-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      min-height: 34px;
+      padding: 8px 10px;
+      font-size: 0.76rem;
+      font-weight: 850;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .small-link.gold {
+      background: rgba(245, 197, 66, 0.13);
+      border-color: rgba(245, 197, 66, 0.25);
+      color: #f7e8a7;
+    }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 2px 4px 12px;
+      scrollbar-width: none;
+    }
+
+    .filters::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-chip {
+      border: 0;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    .filter-chip.active {
+      color: #16120a;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    }
+
+    .search {
+      width: calc(100% - 8px);
+      margin: 0 4px 12px;
+      min-height: 46px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--text);
+      padding: 0 15px;
+      outline: none;
+    }
+
+    .venue-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .heart {
+      min-width: 38px;
+      min-height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .heart.active {
+      color: var(--danger);
+      background: rgba(251, 113, 133, 0.12);
+      border-color: rgba(251, 113, 133, 0.25);
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 12px;
+    }
+
+    .meta {
+      padding: 7px 9px;
+      border-radius: 999px;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      font-size: 0.74rem;
+      font-weight: 750;
+    }
+
+    .budget-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .budget-row strong {
+      color: var(--accent);
+      white-space: nowrap;
+      font-size: 1.05rem;
+    }
+
+    .total-card {
+      background:
+        linear-gradient(135deg, rgba(245, 197, 66, 0.18), rgba(96, 165, 250, 0.08)),
+        linear-gradient(145deg, var(--card), var(--card-2));
+      border-color: rgba(245, 197, 66, 0.28);
+    }
+
+    .info-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .info-row {
+      display: flex;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-radius: 18px;
+      padding: 13px;
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid var(--border);
+    }
+
+    .info-row span {
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .info-row strong {
+      text-align: right;
+      font-size: 0.92rem;
+    }
+
+    .map-card {
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      background:
+        linear-gradient(180deg, rgba(9, 13, 20, 0.15), rgba(9, 13, 20, 0.94)),
+        url("https://images.unsplash.com/photo-1543783207-ec64e4d95325?auto=format&fit=crop&w=1200&q=80") center/cover;
+    }
+
+    .empty {
+      color: var(--muted);
+      border: 1px dashed var(--border-strong);
+      background: rgba(255, 255, 255, 0.035);
+      text-align: center;
+      padding: 26px 18px;
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(0, 0, 0, 0.58);
+      backdrop-filter: blur(4px);
+      opacity: 1;
+      transition: opacity .2s ease;
+    }
+
+    .overlay.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .bottom-sheet {
+      position: fixed;
+      z-index: 90;
+      left: 50%;
+      bottom: 0;
+      transform: translateX(-50%);
+      width: min(100%, var(--max-width));
+      max-height: 88vh;
+      overflow: auto;
+      padding: 16px 16px calc(22px + var(--safe-bottom));
+      border-radius: 28px 28px 0 0;
+      background:
+        radial-gradient(circle at top left, rgba(245, 197, 66, 0.12), transparent 30%),
+        #0d1320;
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 -26px 80px rgba(0, 0, 0, 0.56);
+      transition: transform .24s ease;
+    }
+
+    .bottom-sheet.hidden {
+      transform: translateX(-50%) translateY(110%);
+    }
+
+    .sheet-handle {
+      width: 46px;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.22);
+      margin: 0 auto 13px;
+    }
+
+    .close-button {
+      position: sticky;
+      top: 4px;
+      float: right;
+      z-index: 2;
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.08);
+      font-size: 1.4rem;
+      line-height: 1;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(82px + var(--safe-bottom));
+      transform: translateX(-50%) translateY(20px);
+      z-index: 120;
+      opacity: 0;
+      pointer-events: none;
+      background: rgba(17, 24, 39, 0.94);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 11px 14px;
+      box-shadow: var(--shadow);
+      transition: opacity .2s ease, transform .2s ease;
+      font-size: 0.86rem;
+      font-weight: 800;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .dev-note {
+      margin: 14px 4px 0;
+      color: var(--muted-2);
+      font-size: 0.78rem;
+      line-height: 1.45;
+    }
+
+    @media (min-width: 700px) {
+      .app {
+        padding-top: 22px;
+      }
+
+      .tabs {
+        bottom: 18px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .tabs {
+        grid-template-columns: repeat(3, 1fr);
+        border-radius: 24px;
+      }
+
+      .tab {
+        min-height: 39px;
+      }
+
+      .hero {
+        min-height: 350px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app" id="app">
+    <header class="hero" id="hero"></header>
+
+    <main>
+      <section id="today" class="section active"></section>
+      <section id="schedule" class="section"></section>
+      <section id="venues" class="section"></section>
+      <section id="map" class="section"></section>
+      <section id="budget" class="section"></section>
+      <section id="info" class="section"></section>
+    </main>
+
+    <nav class="tabs" aria-label="Trip navigation">
+      <button class="tab active" data-tab="today"><span>🔥</span>Today</button>
+      <button class="tab" data-tab="schedule"><span>🗓️</span>Plan</button>
+      <button class="tab" data-tab="venues"><span>📍</span>Places</button>
+      <button class="tab" data-tab="map"><span>🗺️</span>Map</button>
+      <button class="tab" data-tab="budget"><span>💶</span>Budget</button>
+      <button class="tab" data-tab="info"><span>ℹ️</span>Info</button>
+    </nav>
+  </div>
+
+  <div id="overlay" class="overlay hidden" onclick="closeSheet()"></div>
+  <aside id="bottomSheet" class="bottom-sheet hidden" aria-live="polite"></aside>
+  <div id="toast" class="toast"></div>
+
+  <script>
+    /*
+      MADRID BACHELOR TRIP APP
+      -----------------------------------------------------
+      Edit the data below first:
+      1. TRIP_CONFIG
+      2. DAYS
+      3. VENUES
+      4. BUDGET
+      5. HELPFUL_INFO
+
+      Then upload this index.html to GitHub Pages.
+    */
+
+    const TRIP_CONFIG = {
+    "title": "Madrid Bachelor Trip",
+    "subtitle": "Salamanca Base • Nightlife • Food • Karting • Football • Finale",
+    "description": "A mobile trip companion for the Madrid bachelor trip, based around Salamanca/Recoletos near Calle Serrano: daily options, restaurants, clubs, activities, maps, budget, and practical notes.",
+    "startDate": "2026-09-10",
+    "endDate": "2026-09-14",
+    "datesLabel": "TODO: Add real dates",
+    "destinations": [
+        "Madrid",
+        "Salamanca",
+        "Recoletos"
+    ],
+    "currency": "EUR",
+    "groupSize": 6,
+    "mainMapUrl": "https://www.google.com/maps/search/Salamanca+Recoletos+Calle+Serrano+Madrid",
+    "language": "en",
+    "direction": "ltr",
+    "heroImage": "https://images.unsplash.com/photo-1539037116277-4db20889f2d4?auto=format&fit=crop&w=1200&q=80"
+};
+
+    const DAYS = [
+    {
+        "date": "2026-09-10",
+        "dayNumber": 1,
+        "city": "Madrid",
+        "title": "Arrival & Night Out in the City",
+        "summary": "Land, settle near Salamanca/Recoletos, then start with tapas, cocktails, and a strong but not too heavy first night.",
+        "vibe": "Warm-up night: tapas, cocktails, easy nightlife",
+        "hotel": "Base: Salamanca/Recoletos district near Calle Serrano",
+        "highlights": [
+            "Arrival",
+            "Tapas",
+            "Cocktails",
+            "Salamanca dinner"
+        ],
+        "items": [
+            {
+                "time": "TBD",
+                "icon": "✈️",
+                "title": "Arrival in Madrid",
+                "note": "Add the real flight time. After landing, head to the Salamanca/Recoletos base near Calle Serrano.",
+                "tag": "Travel",
+                "location": "Adolfo Suárez Madrid-Barajas Airport",
+                "mapUrl": "https://www.google.com/maps/search/Adolfo+Suarez+Madrid+Barajas+Airport",
+                "bookingUrl": ""
+            },
+            {
+                "time": "TBD",
+                "icon": "🏨",
+                "title": "Check-in near Calle Serrano",
+                "note": "Add exact hotel/Airbnb address once confirmed. Keep private access codes out of the public GitHub site.",
+                "tag": "Hotel",
+                "location": "Salamanca / Recoletos, Madrid",
+                "mapUrl": "https://www.google.com/maps/search/Calle+Serrano+Madrid",
+                "bookingUrl": ""
+            },
+            {
+                "time": "20:30",
+                "icon": "🍤",
+                "title": "Tapas Warm-up",
+                "note": "Choose Casa Labra, Bodega de la Ardosa, Taberna El Sur, or another easy tapas stop before cocktails.",
+                "tag": "Food",
+                "location": "Madrid city center",
+                "mapUrl": "https://www.google.com/maps/search/tapas+Madrid+city+center",
+                "bookingUrl": ""
+            },
+            {
+                "time": "22:00",
+                "icon": "🍽️",
+                "title": "Dinner in Salamanca",
+                "note": "Recommended options: Ten con Ten, El Paraguas, or Ultramarinos Quintín. Reserve 2–3 weeks ahead for the stronger options.",
+                "tag": "Dinner",
+                "location": "Salamanca, Madrid",
+                "mapUrl": "https://www.google.com/maps/search/Ten+con+Ten+El+Paraguas+Ultramarinos+Quintin+Madrid",
+                "bookingUrl": ""
+            },
+            {
+                "time": "00:00",
+                "icon": "🍸",
+                "title": "Cocktail Bar Night",
+                "note": "Warm-up options: 1862 Dry Bar, Salmon Guru, or Macera Taller Bar. Salmon Guru is walk-in only according to the trip notes.",
+                "tag": "Nightlife",
+                "location": "Malasaña / Plaza de Santa Ana / Madrid",
+                "mapUrl": "https://www.google.com/maps/search/Salmon+Guru+1862+Dry+Bar+Macera+Taller+Bar+Madrid",
+                "bookingUrl": ""
+            }
+        ]
+    },
+    {
+        "date": "2026-09-11",
+        "dayNumber": 2,
+        "city": "Madrid / Las Rozas",
+        "title": "Karting & VIP Night",
+        "summary": "Indoor karting at Carlos Sainz, then an upscale dinner and the main VIP club night.",
+        "vibe": "Competitive daytime activity + big bachelor nightlife",
+        "hotel": "Base: Salamanca/Recoletos district near Calle Serrano",
+        "highlights": [
+            "Karting",
+            "Ramses",
+            "VIP table",
+            "Kapital / Opium"
+        ],
+        "items": [
+            {
+                "time": "11:30",
+                "icon": "☕",
+                "title": "Lazy Brunch",
+                "note": "Keep the morning light. Casa Dani, Ultramarinos Quintín, Federal Café, or Toma Café are good lazy-morning options.",
+                "tag": "Brunch",
+                "location": "Salamanca / Chamberí / Madrid",
+                "mapUrl": "https://www.google.com/maps/search/brunch+Salamanca+Madrid",
+                "bookingUrl": ""
+            },
+            {
+                "time": "16:30",
+                "icon": "🏎️",
+                "title": "Karting Carlos Sainz",
+                "note": "Indoor karting in Las Rozas. Notes list €21–22 per 10-minute session depending on day, with discounts for multiple sessions. Book ahead for the group.",
+                "tag": "Activity",
+                "location": "Karting Carlos Sainz, Las Rozas",
+                "mapUrl": "https://www.google.com/maps/search/Karting+Carlos+Sainz+Las+Rozas",
+                "bookingUrl": "https://www.kartcsainz.com/en/horarios-y-tarifas"
+            },
+            {
+                "time": "21:30",
+                "icon": "🍽️",
+                "title": "Pre-Club Dinner",
+                "note": "Ramses Life is a strong upmarket pre-club option near Puerta de Alcalá. Ten con Ten or El Paraguas are good backups.",
+                "tag": "Dinner",
+                "location": "Ramses Life, Madrid",
+                "mapUrl": "https://www.google.com/maps/search/Ramses+Life+Madrid",
+                "bookingUrl": "https://www.esmadrid.com/en/restaurants/ramses"
+            },
+            {
+                "time": "00:00",
+                "icon": "🍾",
+                "title": "VIP Club Night",
+                "note": "Main candidates: Teatro Kapital, Opium Madrid, Joy Eslava, or Shôko. Check current tickets, VIP tables, dress code, and age rules.",
+                "tag": "Nightlife",
+                "location": "Madrid",
+                "mapUrl": "https://www.google.com/maps/search/Teatro+Kapital+Opium+Joy+Eslava+Shoko+Madrid",
+                "bookingUrl": ""
+            }
+        ]
+    },
+    {
+        "date": "2026-09-12",
+        "dayNumber": 3,
+        "city": "Madrid / Atazar Reservoir",
+        "title": "Quad Biking & Evening Out",
+        "summary": "Adventure day with ATV/quad biking north of Madrid, then StreetXO dinner and Teatro Barceló nightlife.",
+        "vibe": "Adventure day + creative dinner + stylish club",
+        "hotel": "Base: Salamanca/Recoletos district near Calle Serrano",
+        "highlights": [
+            "Quad tour",
+            "StreetXO",
+            "Teatro Barceló",
+            "Backup day trip"
+        ],
+        "items": [
+            {
+                "time": "11:30",
+                "icon": "🧃",
+                "title": "Recovery Brunch",
+                "note": "Late start after the VIP night. Keep food simple and close to the hotel.",
+                "tag": "Recovery",
+                "location": "Salamanca / Recoletos",
+                "mapUrl": "https://www.google.com/maps/search/brunch+near+Calle+Serrano+Madrid",
+                "bookingUrl": ""
+            },
+            {
+                "time": "14:00",
+                "icon": "🏍️",
+                "title": "Quad Tour at ATV Cervera",
+                "note": "Guided quad tours around Atazar Reservoir. Notes say riders need to be 18+ with a B-class driving licence; minimum two riders. Around 1 hour north of Madrid. Call 619 286 262.",
+                "tag": "Activity",
+                "location": "Cervera de Buitrago / Atazar Reservoir",
+                "mapUrl": "https://www.google.com/maps/search/ATV+Cervera+Atazar+Reservoir",
+                "bookingUrl": "https://www.turismocervera.org/en/activities-routes-and-paths/active-tourism-companies/"
+            },
+            {
+                "time": "14:00",
+                "icon": "🏰",
+                "title": "Backup: Segovia or Toledo Day Trip",
+                "note": "If quad biking is not available, use Segovia or Toledo as a cultural day-trip backup from Madrid.",
+                "tag": "Backup",
+                "location": "Segovia / Toledo",
+                "mapUrl": "https://www.google.com/maps/search/Segovia+Toledo+day+trip+from+Madrid",
+                "bookingUrl": ""
+            },
+            {
+                "time": "21:00",
+                "icon": "🔥",
+                "title": "StreetXO Dinner",
+                "note": "Punk-fusion restaurant by David Muñoz inside El Corte Inglés Serrano. Notes list food bar hours around lunch and dinner, with cocktail bar until midnight. Reserve ahead.",
+                "tag": "Dinner",
+                "location": "StreetXO Madrid, Serrano",
+                "mapUrl": "https://www.google.com/maps/search/StreetXO+Madrid",
+                "bookingUrl": "https://www.streetxomadrid.com/"
+            },
+            {
+                "time": "00:00",
+                "icon": "🪩",
+                "title": "Teatro Barceló",
+                "note": "Stylish club in Chamberí. Notes mention Thu–Sat midnight to 06:00, admission from around €20 with a drink, and VIP tables from around €180 for four. Check weekend minimum age rules.",
+                "tag": "Nightlife",
+                "location": "Teatro Barceló, Madrid",
+                "mapUrl": "https://www.google.com/maps/search/Teatro+Barcelo+Madrid",
+                "bookingUrl": "https://teatrobarcelo.com/"
+            }
+        ]
+    },
+    {
+        "date": "2026-09-13",
+        "dayNumber": 4,
+        "city": "Madrid / Aranjuez",
+        "title": "Paintball, Boat Option & Shôko",
+        "summary": "Choose between paintball near Madrid or a Tagus/Aranjuez boat experience, then Shôko or a rooftop chill night.",
+        "vibe": "Group activity day with flexible nightlife",
+        "hotel": "Base: Salamanca/Recoletos district near Calle Serrano",
+        "highlights": [
+            "Paintball",
+            "Aranjuez boat",
+            "Shôko",
+            "Rooftop backup"
+        ],
+        "items": [
+            {
+                "time": "11:30",
+                "icon": "☕",
+                "title": "Lazy Morning",
+                "note": "Start slow. Pick Casa Dani, Ultramarinos Quintín, Federal Café, or Toma Café depending on location and energy.",
+                "tag": "Brunch",
+                "location": "Madrid",
+                "mapUrl": "https://www.google.com/maps/search/Casa+Dani+Ultramarinos+Quintin+Federal+Cafe+Madrid",
+                "bookingUrl": ""
+            },
+            {
+                "time": "14:00",
+                "icon": "🎯",
+                "title": "Paintball Action Live",
+                "note": "Outdoor paintball near Madrid. Notes list packages around €22, €37, and €47 depending on balls included, with minimum group size 8. Confirm group size and booking.",
+                "tag": "Activity",
+                "location": "Action Live Paintball Madrid",
+                "mapUrl": "https://www.google.com/maps/search/Paintball+Action+Live+Madrid",
+                "bookingUrl": "https://www.actionlive.es/"
+            },
+            {
+                "time": "14:00",
+                "icon": "⛵",
+                "title": "Backup: Tagus Boat / Aranjuez",
+                "note": "Alternative day out: tourist boat on the Tagus or the Tren de la Fresa package with train, guided tour, and boat cruise. Check current season and availability.",
+                "tag": "Backup",
+                "location": "Aranjuez",
+                "mapUrl": "https://www.google.com/maps/search/Aranjuez+Tourist+Boat+Tagus",
+                "bookingUrl": "https://www.elbarcodeltajo.com/"
+            },
+            {
+                "time": "21:30",
+                "icon": "🍽️",
+                "title": "Dinner / Chill Reset",
+                "note": "Use this dinner as a flexible night depending on energy. Consider a rooftop option or repeat one of the Salamanca restaurants.",
+                "tag": "Dinner",
+                "location": "Madrid",
+                "mapUrl": "https://www.google.com/maps/search/rooftop+restaurants+Madrid",
+                "bookingUrl": ""
+            },
+            {
+                "time": "00:00",
+                "icon": "🪩",
+                "title": "Shôko Madrid or Rooftop Alternative",
+                "note": "Shôko is a stylish club/restaurant option. Backup: Círculo de Bellas Artes terrace or a relaxed cocktail-bar night.",
+                "tag": "Nightlife",
+                "location": "Shôko Madrid",
+                "mapUrl": "https://www.google.com/maps/search/Shoko+Madrid",
+                "bookingUrl": "https://shoko-madrid.com/"
+            }
+        ]
+    },
+    {
+        "date": "2026-09-14",
+        "dayNumber": 5,
+        "city": "Madrid",
+        "title": "Chill, Bernabéu & Finale",
+        "summary": "Final relaxed day with Bernabéu or Retiro, then Botín and optional flamenco for a memorable finale.",
+        "vibe": "Iconic Madrid finale: football, classic dinner, flamenco",
+        "hotel": "Base: Salamanca/Recoletos district near Calle Serrano",
+        "highlights": [
+            "Bernabéu",
+            "Retiro",
+            "Botín",
+            "Flamenco"
+        ],
+        "items": [
+            {
+                "time": "11:30",
+                "icon": "🥐",
+                "title": "Final Brunch",
+                "note": "Casa Dani is a strong tortilla/brunch option in Mercado de la Paz. Ultramarinos Quintín is also close to Salamanca.",
+                "tag": "Brunch",
+                "location": "Casa Dani / Ultramarinos Quintín",
+                "mapUrl": "https://www.google.com/maps/search/Casa+Dani+Mercado+de+la+Paz+Madrid",
+                "bookingUrl": "https://www.casadani.es/"
+            },
+            {
+                "time": "14:00",
+                "icon": "⚽",
+                "title": "Bernabéu Stadium Tour",
+                "note": "Official Real Madrid tour. Notes list visiting hours and ticket levels from around €35 classic, €40 flexible, and €47 premium. Pre-book online.",
+                "tag": "Activity",
+                "location": "Santiago Bernabéu Stadium",
+                "mapUrl": "https://www.google.com/maps/search/Santiago+Bernabeu+Stadium+Madrid",
+                "bookingUrl": "https://www.realmadrid.com/sites/en/tour-bernabeu/fragments/organize-your-visit"
+            },
+            {
+                "time": "14:00",
+                "icon": "🚣",
+                "title": "Backup: Retiro Park & Rowing",
+                "note": "Relaxing alternative before the final evening: walk in Retiro Park and rent rowboats on the lake.",
+                "tag": "Backup",
+                "location": "Parque del Retiro",
+                "mapUrl": "https://www.google.com/maps/search/Parque+del+Retiro+Madrid",
+                "bookingUrl": ""
+            },
+            {
+                "time": "20:30",
+                "icon": "🍖",
+                "title": "Final Dinner at Botín",
+                "note": "Historic Madrid restaurant famous for roast suckling pig. Notes list lunch/dinner hours and a €31–45 range. Book well in advance.",
+                "tag": "Dinner",
+                "location": "Restaurante Botín, Madrid",
+                "mapUrl": "https://www.google.com/maps/search/Restaurante+Botin+Madrid",
+                "bookingUrl": "https://botin.es/"
+            },
+            {
+                "time": "22:30",
+                "icon": "💃",
+                "title": "Corral de la Morería Flamenco",
+                "note": "World-famous flamenco tablao. Notes mention ~70-minute shows with show-only or dinner packages; approximate range €50 show-only and €80–120 dinner packages.",
+                "tag": "Finale",
+                "location": "Corral de la Morería",
+                "mapUrl": "https://www.google.com/maps/search/Corral+de+la+Moreria+Madrid",
+                "bookingUrl": "https://www.corraldelamoreria.com/"
+            }
+        ]
+    }
+];
+
+    const VENUES = [
+    {
+        "id": "base-salamanca",
+        "city": "Madrid",
+        "category": "Hotel",
+        "name": "Base: Salamanca / Recoletos near Calle Serrano",
+        "description": "The trip notes use Salamanca/Recoletos near Calle Serrano as the base. Add the exact hotel or Airbnb when confirmed.",
+        "priority": "High",
+        "price": "TBD",
+        "bestTime": "All trip",
+        "address": "Calle Serrano area, Madrid",
+        "mapUrl": "https://www.google.com/maps/search/Calle+Serrano+Salamanca+Recoletos+Madrid",
+        "bookingUrl": "",
+        "notes": "Do not publish access codes or private booking numbers on a public GitHub Pages site."
+    },
+    {
+        "id": "1862-dry-bar",
+        "city": "Madrid",
+        "category": "Bars",
+        "name": "1862 Dry Bar",
+        "description": "Cocktail bar on Calle Pez in Malasaña. Good warm-up night option.",
+        "priority": "Medium",
+        "price": "€€",
+        "bestTime": "Evening / late",
+        "address": "Calle del Pez, Madrid",
+        "mapUrl": "https://www.google.com/maps/search/1862+Dry+Bar+Madrid",
+        "bookingUrl": "https://1862drybar.com/",
+        "notes": "Trip notes say no reservations required and normally open late."
+    },
+    {
+        "id": "salmon-guru",
+        "city": "Madrid",
+        "category": "Bars",
+        "name": "Salmon Guru",
+        "description": "Eclectic cocktail bar and restaurant near Plaza de Santa Ana, known for creative mixology.",
+        "priority": "High",
+        "price": "€€€",
+        "bestTime": "Evening / late",
+        "address": "Near Plaza de Santa Ana, Madrid",
+        "mapUrl": "https://www.google.com/maps/search/Salmon+Guru+Madrid",
+        "bookingUrl": "https://salmonguru.es/en/",
+        "notes": "Trip notes say walk-ins only, no reservations."
+    },
+    {
+        "id": "macera",
+        "city": "Madrid",
+        "category": "Bars",
+        "name": "Macera Taller Bar",
+        "description": "Casual bar known for house-infused spirits and gin infusions.",
+        "priority": "Medium",
+        "price": "€€",
+        "bestTime": "Late evening",
+        "address": "Madrid",
+        "mapUrl": "https://www.google.com/maps/search/Macera+Taller+Bar+Madrid",
+        "bookingUrl": "https://maceralab.com/",
+        "notes": "Casual option for cocktail warm-up."
+    },
+    {
+        "id": "casa-labra",
+        "city": "Madrid",
+        "category": "Food",
+        "name": "Casa Labra",
+        "description": "Historic tavern near Puerta del Sol, famous for cod croquettes.",
+        "priority": "Medium",
+        "price": "€",
+        "bestTime": "Tapas warm-up",
+        "address": "Near Puerta del Sol, Madrid",
+        "mapUrl": "https://www.google.com/maps/search/Casa+Labra+Madrid",
+        "bookingUrl": "https://www.esmadrid.com/en/restaurants/casa-labra",
+        "notes": "Walk-in tapas stop."
+    },
+    {
+        "id": "bodega-ardosa",
+        "city": "Madrid",
+        "category": "Food",
+        "name": "Bodega de la Ardosa",
+        "description": "Centenary tavern in Malasaña known for vermouths and tortilla.",
+        "priority": "Medium",
+        "price": "€€",
+        "bestTime": "Tapas / vermouth",
+        "address": "Malasaña, Madrid",
+        "mapUrl": "https://www.google.com/maps/search/Bodega+de+la+Ardosa+Madrid",
+        "bookingUrl": "https://www.restaurantescentenarios.es/en/restaurants/bodega-de-la-ardosa-2-en/",
+        "notes": "Classic Madrid tapas atmosphere."
+    },
+    {
+        "id": "taberna-el-sur",
+        "city": "Madrid",
+        "category": "Food",
+        "name": "Taberna El Sur",
+        "description": "Relaxed tavern in Lavapiés for tapas and simple plates.",
+        "priority": "Medium",
+        "price": "€€",
+        "bestTime": "Dinner / tapas",
+        "address": "Lavapiés, Madrid",
+        "mapUrl": "https://www.google.com/maps/search/Taberna+El+Sur+Madrid",
+        "bookingUrl": "https://tabernaselsur.com/",
+        "notes": "Trip notes mention average price around €10–20."
+    },
+    {
+        "id": "ten-con-ten",
+        "city": "Madrid",
+        "category": "Food",
+        "name": "Ten con Ten",
+        "description": "Vibrant, cosmopolitan Salamanca restaurant and cocktail spot. Strong bachelor dinner option.",
+        "priority": "High",
+        "price": "€€€",
+        "bestTime": "Dinner",
+        "address": "Salamanca, Madrid",
+        "mapUrl": "https://www.google.com/maps/search/Ten+con+Ten+Madrid",
+        "bookingUrl": "https://restaurantetenconten.com/",
+        "notes": "Reservations accepted for meals. Book 2–3 weeks ahead."
+    },
+    {
+        "id": "el-paraguas",
+        "city": "Madrid",
+        "category": "Food",
+        "name": "El Paraguas",
+        "description": "Fine-dining Asturian restaurant on Jorge Juan 16. More polished dinner option.",
+        "priority": "High",
+        "price": "€€€€",
+        "bestTime": "Dinner",
+        "address": "Calle de Jorge Juan 16, Madrid",
+        "mapUrl": "https://www.google.com/maps/search/El+Paraguas+Jorge+Juan+16+Madrid",
+        "bookingUrl": "https://elparaguas.com/",
+        "notes": "Reservations required."
+    },
+    {
+        "id": "ultramarinos",
+        "city": "Madrid",
+        "category": "Food",
+        "name": "Ultramarinos Quintín",
+        "description": "Rustic-chic grocery-store-turned-restaurant on Jorge Juan 17. Good for brunch or dinner.",
+        "priority": "High",
+        "price": "€€€",
+        "bestTime": "Brunch / dinner",
+        "address": "Calle de Jorge Juan 17, Madrid",
+        "mapUrl": "https://www.google.com/maps/search/Ultramarinos+Quintin+Madrid",
+        "bookingUrl": "https://ultramarinosquintin.es/",
+        "notes": "Breakfast until noon; kitchen open late according to trip notes."
+    },
+    {
+        "id": "karting-carlos-sainz",
+        "city": "Las Rozas",
+        "category": "Activity",
+        "name": "Karting Carlos Sainz",
+        "description": "Indoor karting circuit and one of the main Day 2 activities.",
+        "priority": "High",
+        "price": "€21–22 / session",
+        "bestTime": "Afternoon / evening",
+        "address": "Las Rozas, Madrid",
+        "mapUrl": "https://www.google.com/maps/search/Karting+Carlos+Sainz+Las+Rozas",
+        "bookingUrl": "https://www.kartcsainz.com/en/horarios-y-tarifas",
+        "notes": "Book ahead for 5–6 people or more."
+    },
+    {
+        "id": "ramses",
+        "city": "Madrid",
+        "category": "Food",
+        "name": "Ramses Life",
+        "description": "Upmarket restaurant/lounge near Puerta de Alcalá. Ideal pre-club dinner option.",
+        "priority": "High",
+        "price": "€60+",
+        "bestTime": "Pre-club dinner",
+        "address": "Puerta de Alcalá area, Madrid",
+        "mapUrl": "https://www.google.com/maps/search/Ramses+Life+Madrid",
+        "bookingUrl": "https://www.esmadrid.com/en/restaurants/ramses",
+        "notes": "Good fit before VIP club night."
+    },
+    {
+        "id": "kapital",
+        "city": "Madrid",
+        "category": "Nightlife",
+        "name": "Teatro Kapital",
+        "description": "Iconic seven-floor club near Atocha. Strong candidate for the main bachelor club night.",
+        "priority": "High",
+        "price": "€20–30 tickets; VIP from ~€170",
+        "bestTime": "After midnight",
+        "address": "Near Atocha, Madrid",
+        "mapUrl": "https://www.google.com/maps/search/Teatro+Kapital+Madrid",
+        "bookingUrl": "https://teatrokapital.com/en/",
+        "notes": "Check current tickets, floor/table options, and dress code."
+    },
+    {
+        "id": "opium",
+        "city": "Madrid",
+        "category": "Nightlife",
+        "name": "Opium Madrid",
+        "description": "Restaurant-club on Calle de José Abascal with trendy music and rooftop terrace vibe.",
+        "priority": "High",
+        "price": "€€€",
+        "bestTime": "After 23:30",
+        "address": "Calle de José Abascal, Madrid",
+        "mapUrl": "https://www.google.com/maps/search/Opium+Madrid+Jose+Abascal",
+        "bookingUrl": "https://opiumclandestine.com/",
+        "notes": "Trip notes mention restaurant opens at 21:00 and club at 23:30."
+    },
+    {
+        "id": "joy-eslava",
+        "city": "Madrid",
+        "category": "Nightlife",
+        "name": "Joy Eslava",
+        "description": "Historic theatre-turned-club in Sol. Good central club alternative.",
+        "priority": "Medium",
+        "price": "From ~€12; VIP from ~€100",
+        "bestTime": "00:00–05:30",
+        "address": "Sol, Madrid",
+        "mapUrl": "https://www.google.com/maps/search/Joy+Eslava+Madrid",
+        "bookingUrl": "https://joy-eslava.com/",
+        "notes": "Central and easy to combine with dinner nearby."
+    },
+    {
+        "id": "shoko",
+        "city": "Madrid",
+        "category": "Nightlife",
+        "name": "Shôko Madrid",
+        "description": "Stylish club/restaurant on Calle de Toledo with tickets and VIP table options.",
+        "priority": "High",
+        "price": "€10–30 tickets",
+        "bestTime": "Late night",
+        "address": "Calle de Toledo, Madrid",
+        "mapUrl": "https://www.google.com/maps/search/Shoko+Madrid",
+        "bookingUrl": "https://shoko-madrid.com/",
+        "notes": "Smart/casual dress code; minimum age 18+ according to notes."
+    },
+    {
+        "id": "atv-cervera",
+        "city": "Cervera de Buitrago",
+        "category": "Activity",
+        "name": "Quad Tour at ATV Cervera",
+        "description": "Guided quad tours around Atazar Reservoir, around one hour north of Madrid.",
+        "priority": "High",
+        "price": "TBD",
+        "bestTime": "Afternoon",
+        "address": "Atazar Reservoir / Cervera de Buitrago",
+        "mapUrl": "https://www.google.com/maps/search/ATV+Cervera+Atazar+Reservoir",
+        "bookingUrl": "https://www.turismocervera.org/en/activities-routes-and-paths/active-tourism-companies/",
+        "notes": "18+ and B-class driving licence required; call 619 286 262 for bookings."
+    },
+    {
+        "id": "streetxo",
+        "city": "Madrid",
+        "category": "Food",
+        "name": "StreetXO",
+        "description": "David Muñoz punk-fusion restaurant on the third floor of El Corte Inglés Serrano.",
+        "priority": "High",
+        "price": "~€50+",
+        "bestTime": "Dinner",
+        "address": "El Corte Inglés Serrano, Madrid",
+        "mapUrl": "https://www.google.com/maps/search/StreetXO+Madrid+Serrano",
+        "bookingUrl": "https://www.streetxomadrid.com/",
+        "notes": "Loud, creative, high-energy dinner. Reserve ahead."
+    },
+    {
+        "id": "teatro-barcelo",
+        "city": "Madrid",
+        "category": "Nightlife",
+        "name": "Teatro Barceló",
+        "description": "Chic Chamberí club for a stylish third night out.",
+        "priority": "High",
+        "price": "From ~€20; VIP from ~€180 / 4 people",
+        "bestTime": "00:00–06:00",
+        "address": "Chamberí, Madrid",
+        "mapUrl": "https://www.google.com/maps/search/Teatro+Barcelo+Madrid",
+        "bookingUrl": "https://teatrobarcelo.com/",
+        "notes": "Check weekend minimum age rules."
+    },
+    {
+        "id": "paintball-action-live",
+        "city": "Madrid",
+        "category": "Activity",
+        "name": "Paintball Action Live",
+        "description": "Outdoor paintball center near Madrid, good for a bachelor group activity.",
+        "priority": "High",
+        "price": "€22 / €37 / €47 packages",
+        "bestTime": "Afternoon",
+        "address": "Near Madrid",
+        "mapUrl": "https://www.google.com/maps/search/Paintball+Action+Live+Madrid",
+        "bookingUrl": "https://www.actionlive.es/",
+        "notes": "Minimum group size 8. Confirm package and extra paintball prices."
+    },
+    {
+        "id": "tagus-boat",
+        "city": "Aranjuez",
+        "category": "Activity",
+        "name": "Tagus Boat / Aranjuez",
+        "description": "Boat experience on the Tagus near Aranjuez; can be simple boat trip or Tren de la Fresa package.",
+        "priority": "Medium",
+        "price": "~€9.99 boat / €53 package",
+        "bestTime": "Day trip",
+        "address": "Aranjuez",
+        "mapUrl": "https://www.google.com/maps/search/Aranjuez+Tagus+Boat",
+        "bookingUrl": "https://www.elbarcodeltajo.com/",
+        "notes": "Check current season and availability before relying on this."
+    },
+    {
+        "id": "bernabeu",
+        "city": "Madrid",
+        "category": "Activity",
+        "name": "Bernabéu Stadium Tour",
+        "description": "Official Real Madrid stadium tour. Good final-day activity.",
+        "priority": "High",
+        "price": "From €35–47",
+        "bestTime": "Afternoon",
+        "address": "Santiago Bernabéu Stadium, Madrid",
+        "mapUrl": "https://www.google.com/maps/search/Santiago+Bernabeu+Stadium+Madrid",
+        "bookingUrl": "https://www.realmadrid.com/sites/en/tour-bernabeu/fragments/organize-your-visit",
+        "notes": "Pre-book online to avoid queues."
+    },
+    {
+        "id": "retiro",
+        "city": "Madrid",
+        "category": "Activity",
+        "name": "Retiro Park & Rowing",
+        "description": "Relaxed backup activity before the final evening.",
+        "priority": "Medium",
+        "price": "€",
+        "bestTime": "Afternoon",
+        "address": "Parque del Retiro, Madrid",
+        "mapUrl": "https://www.google.com/maps/search/Parque+del+Retiro+Madrid",
+        "bookingUrl": "",
+        "notes": "Good if the group wants something lighter than another paid activity."
+    },
+    {
+        "id": "botin",
+        "city": "Madrid",
+        "category": "Food",
+        "name": "Restaurante Botín",
+        "description": "Historic Madrid restaurant, famous for roast suckling pig. Strong finale dinner option.",
+        "priority": "High",
+        "price": "€31–45+",
+        "bestTime": "Final dinner",
+        "address": "Madrid",
+        "mapUrl": "https://www.google.com/maps/search/Restaurante+Botin+Madrid",
+        "bookingUrl": "https://botin.es/",
+        "notes": "Book well in advance."
+    },
+    {
+        "id": "corral",
+        "city": "Madrid",
+        "category": "Activity",
+        "name": "Corral de la Morería",
+        "description": "World-famous flamenco tablao. Good finale experience with show-only or dinner package options.",
+        "priority": "High",
+        "price": "~€50 show / €80–120 dinner packages",
+        "bestTime": "Late evening",
+        "address": "Calle Morería 17, Madrid",
+        "mapUrl": "https://www.google.com/maps/search/Corral+de+la+Moreria+Madrid",
+        "bookingUrl": "https://www.corraldelamoreria.com/",
+        "notes": "Shows last around 70 minutes according to notes."
+    },
+    {
+        "id": "casa-dani",
+        "city": "Madrid",
+        "category": "Brunch",
+        "name": "Casa Dani",
+        "description": "Legendary market bar in Mercado de la Paz, famous for tortilla de patatas.",
+        "priority": "High",
+        "price": "€",
+        "bestTime": "Lazy morning",
+        "address": "Calle Ayala 28, Madrid",
+        "mapUrl": "https://www.google.com/maps/search/Casa+Dani+Mercado+de+la+Paz+Madrid",
+        "bookingUrl": "https://www.casadani.es/",
+        "notes": "Very useful because it is close to the Salamanca base."
+    },
+    {
+        "id": "federal-cafe",
+        "city": "Madrid",
+        "category": "Brunch",
+        "name": "Federal Café / Toma Café",
+        "description": "Specialty coffee and brunch alternatives for lazy mornings.",
+        "priority": "Medium",
+        "price": "€€",
+        "bestTime": "Morning / brunch",
+        "address": "Madrid",
+        "mapUrl": "https://www.google.com/maps/search/Federal+Cafe+Toma+Cafe+Madrid",
+        "bookingUrl": "",
+        "notes": "Good if the group wants simple coffee and brunch."
+    }
+];
+
+    const BUDGET = {
+    "currency": "EUR",
+    "perPerson": true,
+    "bufferPercent": 15,
+    "items": [
+        {
+            "category": "Flights",
+            "estimatePerPerson": 350,
+            "notes": "TODO: Replace with actual flight price."
+        },
+        {
+            "category": "Accommodation",
+            "estimatePerPerson": 500,
+            "notes": "TODO: Divide total hotel/Airbnb cost by group size."
+        },
+        {
+            "category": "Food & brunch",
+            "estimatePerPerson": 350,
+            "notes": "Includes tapas, brunch, Ten con Ten / El Paraguas / StreetXO / Botín style dinners."
+        },
+        {
+            "category": "Nightlife",
+            "estimatePerPerson": 300,
+            "notes": "Clubs, drinks, entry, and possible VIP table split."
+        },
+        {
+            "category": "Activities",
+            "estimatePerPerson": 180,
+            "notes": "Karting, paintball/quad, Bernabéu, flamenco, or Aranjuez options."
+        },
+        {
+            "category": "Transport",
+            "estimatePerPerson": 150,
+            "notes": "Airport transfers, taxis/Cabify, and out-of-town activity transfers or van rental."
+        }
+    ]
+};
+
+    const HELPFUL_INFO = {
+    "emergency": [
+        {
+            "label": "Emergency number",
+            "value": "112"
+        },
+        {
+            "label": "Destination",
+            "value": "Madrid, Spain"
+        },
+        {
+            "label": "Base area",
+            "value": "Salamanca/Recoletos near Calle Serrano"
+        },
+        {
+            "label": "Currency",
+            "value": "Euro / EUR"
+        }
+    ],
+    "hotel": [
+        {
+            "label": "Accommodation",
+            "value": "TODO: Add hotel/Airbnb name",
+            "mapUrl": ""
+        },
+        {
+            "label": "Address",
+            "value": "TODO: Add exact address near Salamanca/Recoletos"
+        },
+        {
+            "label": "Check-in",
+            "value": "TODO: Add check-in time"
+        },
+        {
+            "label": "Checkout",
+            "value": "TODO: Add checkout time"
+        }
+    ],
+    "transport": [
+        {
+            "label": "Arrival airport",
+            "value": "Adolfo Suárez Madrid-Barajas Airport"
+        },
+        {
+            "label": "Local transport",
+            "value": "Uber, Cabify, taxis, and metro operate in Madrid"
+        },
+        {
+            "label": "Out-of-town activities",
+            "value": "Pre-arrange transfer or rent a van for karting, quad biking, paintball, and Aranjuez"
+        }
+    ],
+    "groupRules": [
+        "Book Ten con Ten, El Paraguas, StreetXO, Botín, clubs, and VIP tables 2–3 weeks ahead.",
+        "Bring smart-casual clothes and proper shoes for upscale restaurants and VIP clubs.",
+        "Avoid sportswear for club nights.",
+        "Do not split alone late at night.",
+        "Charge phones before dinner and nightlife.",
+        "Keep passports, wallets, and room keys safe.",
+        "Agree on shared expenses before the trip."
+    ],
+    "notes": [
+        "Dates, flights, hotel, exact bookings, and group size still need to be confirmed.",
+        "Replace TODO items in the HTML before sharing the final link.",
+        "For public GitHub Pages, do not add private booking confirmation numbers, access codes, phone numbers, or payment details.",
+        "Current venue details are based on the uploaded Madrid bachelor trip options document. Re-check official venue hours and prices before booking."
+    ]
+};
+
+    const qs = (selector) => document.querySelector(selector);
+    const qsa = (selector) => [...document.querySelectorAll(selector)];
+
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function formatDate(dateString) {
+      const date = new Date(dateString + "T00:00:00");
+      return date.toLocaleDateString("en", {
+        weekday: "short",
+        month: "short",
+        day: "numeric"
+      });
+    }
+
+    function daysUntil(dateString) {
+      const start = new Date(dateString + "T00:00:00");
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const diff = start - today;
+      return Math.ceil(diff / (1000 * 60 * 60 * 24));
+    }
+
+    function showToast(message) {
+      const toast = qs("#toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 1600);
+    }
+
+    function renderHero() {
+      const hero = qs("#hero");
+      document.documentElement.lang = TRIP_CONFIG.language;
+      document.documentElement.dir = TRIP_CONFIG.direction;
+      hero.style.setProperty("--hero-image", `url("${TRIP_CONFIG.heroImage}")`);
+
+      hero.innerHTML = `
+        <div class="hero-content">
+          <p class="eyebrow">${escapeHtml(TRIP_CONFIG.datesLabel)}</p>
+          <h1>${escapeHtml(TRIP_CONFIG.title)}</h1>
+          <p>${escapeHtml(TRIP_CONFIG.description)}</p>
+          <div class="chips">
+            ${TRIP_CONFIG.destinations.map(city => `<span class="chip">${escapeHtml(city)}</span>`).join("")}
+            <span class="chip">${escapeHtml(TRIP_CONFIG.currency)}</span>
+            <span class="chip">${escapeHtml(TRIP_CONFIG.groupSize)} people</span>
+          </div>
+          <div class="hero-actions">
+            <a class="btn primary" href="${escapeHtml(TRIP_CONFIG.mainMapUrl)}" target="_blank" rel="noopener">🗺️ Open Map</a>
+            <button class="btn" onclick="shareTrip()">📲 Share</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function shareTrip() {
+      if (navigator.share) {
+        navigator.share({
+          title: TRIP_CONFIG.title,
+          text: TRIP_CONFIG.description,
+          url: window.location.href
+        }).catch(() => {});
+      } else {
+        navigator.clipboard.writeText(window.location.href)
+          .then(() => showToast("Link copied"))
+          .catch(() => showToast("Copy the URL from the browser"));
+      }
+    }
+
+    function setupTabs() {
+      qsa(".tab").forEach(button => {
+        button.addEventListener("click", () => {
+          const tab = button.dataset.tab;
+          qsa(".tab").forEach(btn => btn.classList.remove("active"));
+          qsa(".section").forEach(section => section.classList.remove("active"));
+          button.classList.add("active");
+          qs(`#${tab}`).classList.add("active");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+    }
+
+    function renderToday() {
+      const container = qs("#today");
+      const today = new Date().toISOString().slice(0, 10);
+      const todayPlan = DAYS.find(day => day.date === today);
+
+      if (todayPlan) {
+        container.innerHTML = `
+          <div class="section-title">
+            <div>
+              <h2>Today in Madrid</h2>
+              <p>Your live plan for the day.</p>
+            </div>
+          </div>
+          ${renderDayCard(todayPlan, true)}
+          ${renderTimeline(todayPlan.items)}
+        `;
+        return;
+      }
+
+      if (today < TRIP_CONFIG.startDate) {
+        const remaining = daysUntil(TRIP_CONFIG.startDate);
+        const nights = DAYS.length;
+
+        container.innerHTML = `
+          <div class="section-title">
+            <div>
+              <h2>Trip Countdown</h2>
+              <p>The Madrid bachelor trip is getting closer.</p>
+            </div>
+          </div>
+          <div class="card">
+            <p class="eyebrow">Countdown</p>
+            <h2>${remaining} days to go</h2>
+            <p>${escapeHtml(TRIP_CONFIG.title)} starts on ${escapeHtml(TRIP_CONFIG.datesLabel)}.</p>
+            <div class="mini-grid">
+              <div class="mini-stat"><strong>${nights}</strong><span>planned days</span></div>
+              <div class="mini-stat"><strong>${escapeHtml(TRIP_CONFIG.groupSize)}</strong><span>group size</span></div>
+            </div>
+            <div class="button-row">
+              <button class="btn primary" onclick="switchTab('schedule')">See full plan</button>
+              <button class="btn" onclick="switchTab('venues')">See places</button>
+            </div>
+          </div>
+          <p class="dev-note">Edit TRIP_CONFIG.startDate and TRIP_CONFIG.endDate in the HTML to make the countdown match the real trip.</p>
+        `;
+        return;
+      }
+
+      if (today > TRIP_CONFIG.endDate) {
+        container.innerHTML = `
+          <div class="section-title">
+            <div>
+              <h2>Trip Completed</h2>
+              <p>Hope Madrid was unforgettable.</p>
+            </div>
+          </div>
+          <div class="card">
+            <p class="eyebrow">Recap</p>
+            <h2>Madrid bachelor trip is done</h2>
+            <p>Add photos, best moments, trip awards, and funny memories here after the trip.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="section-title">
+          <div>
+            <h2>Flexible Day</h2>
+            <p>No fixed plan was added for today.</p>
+          </div>
+        </div>
+        <div class="card empty">
+          Add this date to the DAYS array to show a live Today plan.
+        </div>
+      `;
+    }
+
+    function switchTab(tabName) {
+      const button = qsa(".tab").find(btn => btn.dataset.tab === tabName);
+      if (button) button.click();
+    }
+
+    function renderDayCard(day) {
+      return `
+        <article class="card clickable" onclick="openDay('${escapeHtml(day.date)}')">
+          <div class="day-meta">
+            <p class="eyebrow">Day ${escapeHtml(day.dayNumber)} • ${escapeHtml(day.city)}</p>
+            <span class="date-pill">${escapeHtml(formatDate(day.date))}</span>
+          </div>
+          <h2>${escapeHtml(day.title)}</h2>
+          <p>${escapeHtml(day.summary)}</p>
+          <div class="chips">
+            ${day.highlights.map(item => `<span class="chip">${escapeHtml(item)}</span>`).join("")}
+          </div>
+        </article>
+      `;
+    }
+
+    function renderSchedule() {
+      const container = qs("#schedule");
+      container.innerHTML = `
+        <div class="section-title">
+          <div>
+            <h2>Full Schedule</h2>
+            <p>Tap any day to open the full timeline.</p>
+          </div>
+        </div>
+        <div class="stack">
+          ${DAYS.map(day => renderDayCard(day)).join("")}
+        </div>
+      `;
+    }
+
+    function renderTimeline(items) {
+      return `
+        <div class="timeline">
+          ${items.map(item => `
+            <div class="timeline-item">
+              <div class="time">${escapeHtml(item.time)}</div>
+              <div class="timeline-content">
+                <h3>${escapeHtml(item.icon)} ${escapeHtml(item.title)}</h3>
+                <p>${escapeHtml(item.note)}</p>
+                <div class="meta-row">
+                  <span class="meta">${escapeHtml(item.tag)}</span>
+                  ${item.location ? `<span class="meta">${escapeHtml(item.location)}</span>` : ""}
+                </div>
+                <div class="timeline-actions">
+                  ${item.mapUrl ? `<a class="small-link gold" href="${escapeHtml(item.mapUrl)}" target="_blank" rel="noopener">Open Maps</a>` : ""}
+                  ${item.bookingUrl ? `<a class="small-link" href="${escapeHtml(item.bookingUrl)}" target="_blank" rel="noopener">Book</a>` : ""}
+                </div>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function openDay(date) {
+      const day = DAYS.find(item => item.date === date);
+      const sheet = qs("#bottomSheet");
+      const overlay = qs("#overlay");
+      if (!day) return;
+
+      sheet.innerHTML = `
+        <div class="sheet-handle"></div>
+        <button class="close-button" onclick="closeSheet()" aria-label="Close">×</button>
+        <p class="eyebrow">Day ${escapeHtml(day.dayNumber)} • ${escapeHtml(day.city)} • ${escapeHtml(formatDate(day.date))}</p>
+        <h2>${escapeHtml(day.title)}</h2>
+        <p>${escapeHtml(day.summary)}</p>
+        <div class="meta-row">
+          <span class="meta">Vibe: ${escapeHtml(day.vibe)}</span>
+          <span class="meta">Hotel: ${escapeHtml(day.hotel)}</span>
+        </div>
+        ${renderTimeline(day.items)}
+      `;
+
+      sheet.classList.remove("hidden");
+      overlay.classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeSheet() {
+      qs("#bottomSheet").classList.add("hidden");
+      qs("#overlay").classList.add("hidden");
+      document.body.style.overflow = "";
+    }
+
+    function getFavorites() {
+      try {
+        return JSON.parse(localStorage.getItem("madrid-trip-favorites") || "[]");
+      } catch {
+        return [];
+      }
+    }
+
+    function setFavorites(items) {
+      localStorage.setItem("madrid-trip-favorites", JSON.stringify(items));
+    }
+
+    function toggleFavorite(id) {
+      const favorites = getFavorites();
+      const updated = favorites.includes(id)
+        ? favorites.filter(item => item !== id)
+        : [...favorites, id];
+      setFavorites(updated);
+      renderVenueList();
+      showToast(updated.includes(id) ? "Saved to favorites" : "Removed from favorites");
+    }
+
+    let activeCategory = "All";
+    let searchQuery = "";
+
+    function renderVenues() {
+      const container = qs("#venues");
+      const categories = ["All", ...new Set(VENUES.map(item => item.category))];
+
+      container.innerHTML = `
+        <div class="section-title">
+          <div>
+            <h2>Places</h2>
+            <p>Restaurants, nightlife, activities, hotel, and useful stops.</p>
+          </div>
+        </div>
+        <input class="search" id="venueSearch" placeholder="Search places..." oninput="updateSearch(this.value)" />
+        <div class="filters">
+          ${categories.map(category => `
+            <button class="filter-chip ${category === activeCategory ? "active" : ""}" onclick="filterVenues('${escapeHtml(category)}')">${escapeHtml(category)}</button>
+          `).join("")}
+        </div>
+        <div id="venueList" class="stack"></div>
+      `;
+
+      renderVenueList();
+    }
+
+    function updateSearch(value) {
+      searchQuery = value.trim().toLowerCase();
+      renderVenueList();
+    }
+
+    function filterVenues(category) {
+      activeCategory = category;
+      renderVenues();
+    }
+
+    function renderVenueList() {
+      const list = qs("#venueList");
+      if (!list) return;
+
+      const favorites = getFavorites();
+      const filtered = VENUES.filter(item => {
+        const categoryMatch = activeCategory === "All" || item.category === activeCategory;
+        const text = `${item.name} ${item.description} ${item.city} ${item.category} ${item.notes}`.toLowerCase();
+        const searchMatch = !searchQuery || text.includes(searchQuery);
+        return categoryMatch && searchMatch;
+      });
+
+      if (!filtered.length) {
+        list.innerHTML = `<div class="card empty">No places found. Try another search or category.</div>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map(item => `
+        <article class="card">
+          <div class="venue-top">
+            <div>
+              <p class="eyebrow">${escapeHtml(item.city)} • ${escapeHtml(item.category)}</p>
+              <h3>${escapeHtml(item.name)}</h3>
+            </div>
+            <button class="heart ${favorites.includes(item.id) ? "active" : ""}" onclick="toggleFavorite('${escapeHtml(item.id)}')" aria-label="Save favorite">♥</button>
+          </div>
+          <p>${escapeHtml(item.description)}</p>
+          <div class="meta-row">
+            <span class="meta">${escapeHtml(item.price)}</span>
+            <span class="meta">${escapeHtml(item.priority)}</span>
+            <span class="meta">${escapeHtml(item.bestTime)}</span>
+          </div>
+          ${item.notes ? `<p>${escapeHtml(item.notes)}</p>` : ""}
+          <div class="button-row">
+            ${item.mapUrl ? `<a class="btn primary" href="${escapeHtml(item.mapUrl)}" target="_blank" rel="noopener">Open Maps</a>` : ""}
+            ${item.bookingUrl ? `<a class="btn" href="${escapeHtml(item.bookingUrl)}" target="_blank" rel="noopener">Book</a>` : ""}
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderMap() {
+      const mapPlaces = VENUES.filter(item => item.mapUrl);
+
+      qs("#map").innerHTML = `
+        <div class="section-title">
+          <div>
+            <h2>Trip Map</h2>
+            <p>Use this during the trip for fast navigation.</p>
+          </div>
+        </div>
+        <article class="card map-card">
+          <p class="eyebrow">Madrid Map</p>
+          <h2>Open the full trip map</h2>
+          <p>Replace the main map link with your custom Google Maps saved list once ready.</p>
+          <div class="button-row">
+            <a class="btn primary" href="${escapeHtml(TRIP_CONFIG.mainMapUrl)}" target="_blank" rel="noopener">Open Main Map</a>
+          </div>
+        </article>
+
+        <div class="section-title">
+          <div>
+            <h2>Important Locations</h2>
+            <p>Fast links to trip places.</p>
+          </div>
+        </div>
+
+        <div class="stack">
+          ${mapPlaces.map(item => `
+            <article class="card">
+              <p class="eyebrow">${escapeHtml(item.category)}</p>
+              <h3>${escapeHtml(item.name)}</h3>
+              <p>${escapeHtml(item.address || item.city)}</p>
+              <div class="button-row">
+                <a class="btn primary" href="${escapeHtml(item.mapUrl)}" target="_blank" rel="noopener">Open Maps</a>
+              </div>
+            </article>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function renderBudget() {
+      const subtotal = BUDGET.items.reduce((sum, item) => sum + Number(item.estimatePerPerson || 0), 0);
+      const buffer = Math.round(subtotal * (BUDGET.bufferPercent / 100));
+      const total = subtotal + buffer;
+      const groupTotal = total * Number(TRIP_CONFIG.groupSize || 1);
+
+      qs("#budget").innerHTML = `
+        <div class="section-title">
+          <div>
+            <h2>Budget</h2>
+            <p>Editable estimate per person.</p>
+          </div>
+        </div>
+        <div class="stack">
+          ${BUDGET.items.map(item => `
+            <article class="card budget-row">
+              <div>
+                <h3>${escapeHtml(item.category)}</h3>
+                <p>${escapeHtml(item.notes)}</p>
+              </div>
+              <strong>${escapeHtml(BUDGET.currency)} ${escapeHtml(item.estimatePerPerson)}</strong>
+            </article>
+          `).join("")}
+          <article class="card total-card">
+            <p class="eyebrow">Estimated Total</p>
+            <h2>${escapeHtml(BUDGET.currency)} ${total} per person</h2>
+            <p>Subtotal: ${escapeHtml(BUDGET.currency)} ${subtotal} • Buffer: ${escapeHtml(BUDGET.currency)} ${buffer} • Group total estimate: ${escapeHtml(BUDGET.currency)} ${groupTotal}</p>
+          </article>
+        </div>
+        <p class="dev-note">Update BUDGET.items in the HTML once flights, hotel, and activities are confirmed.</p>
+      `;
+    }
+
+    function renderInfoSection(title, rows) {
+      return `
+        <article class="card">
+          <p class="eyebrow">${escapeHtml(title)}</p>
+          <div class="info-list">
+            ${rows.map(row => `
+              <div class="info-row">
+                <span>${escapeHtml(row.label)}</span>
+                ${row.mapUrl
+                  ? `<strong><a href="${escapeHtml(row.mapUrl)}" target="_blank" rel="noopener">${escapeHtml(row.value)}</a></strong>`
+                  : `<strong>${escapeHtml(row.value)}</strong>`
+                }
+              </div>
+            `).join("")}
+          </div>
+        </article>
+      `;
+    }
+
+    function renderInfo() {
+      qs("#info").innerHTML = `
+        <div class="section-title">
+          <div>
+            <h2>Useful Info</h2>
+            <p>Emergency, hotel, transport, and group notes.</p>
+          </div>
+        </div>
+        <div class="stack">
+          ${renderInfoSection("Emergency", HELPFUL_INFO.emergency)}
+          ${renderInfoSection("Hotel", HELPFUL_INFO.hotel)}
+          ${renderInfoSection("Transport", HELPFUL_INFO.transport)}
+
+          <article class="card">
+            <p class="eyebrow">Group Rules</p>
+            <div class="info-list">
+              ${HELPFUL_INFO.groupRules.map(rule => `
+                <div class="info-row">
+                  <span>✓</span>
+                  <strong>${escapeHtml(rule)}</strong>
+                </div>
+              `).join("")}
+            </div>
+          </article>
+
+          <article class="card">
+            <p class="eyebrow">Editor Notes</p>
+            <div class="info-list">
+              ${HELPFUL_INFO.notes.map(note => `
+                <div class="info-row">
+                  <span>Note</span>
+                  <strong>${escapeHtml(note)}</strong>
+                </div>
+              `).join("")}
+            </div>
+          </article>
+        </div>
+      `;
+    }
+
+    function initApp() {
+      renderHero();
+      setupTabs();
+      renderToday();
+      renderSchedule();
+      renderVenues();
+      renderMap();
+      renderBudget();
+      renderInfo();
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") closeSheet();
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", initApp);
+  </script>
+</body>
+</html>
